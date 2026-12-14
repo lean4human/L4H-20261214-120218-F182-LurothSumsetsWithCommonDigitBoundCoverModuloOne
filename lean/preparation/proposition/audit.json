@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "阈值二仍在全称范围内，此时和集是从一到二的左开右闭区间，右端点代表零剩余类。",
+      "clause": "modulo-one-coverage",
+      "conclusion": "任意实数等于两个指定集合的成员之和加上一个整数。整数按实数求和。",
+      "definitions": "和集是两集合成员的两两相加。第 2 页以加上整数集之后相等定义模一同余。",
+      "dependencies": "用两集合的定义及论文的模一同余约定。和集及整数平移都在实数内，因而反向集合包含自动成立。",
+      "hypotheses": "阈值至少为二。两个成员关系所引用的上下界集合采用同一个阈值。",
+      "nonvacuity": "阈值假设在二及其后的每个整数上成立。两个集合各有常值数字流给出的成员，结论另外要求覆盖全部实数的剩余类。",
+      "quantifiers": "先全称量化阈值，再全称量化实数，随后依次存在两个集合成员和一个整数。两个成员和整数可以随阈值与实数而变。",
+      "scope_and_credit": "README.md 第 5 至 6 行与 Target.lean 第 17 至 20 行均逐字匹配。覆盖完整命题，包括共同阈值、全实数范围、两项成员见证和整数平移。题源是 Gravgaard 与 Lee 的猜想 2.6。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一个下标的先前数字集为空，有限乘积为一。合法项为正，故整个级数的值严格为正。",
+      "clause": "ordinary-luroth-expansion",
+      "conclusion": "HasSum 表示冻结级数有和且其和等于给定的实数展开值。索引平移后的每项都与论文第 4 页的级数一致。",
+      "definitions": "自然数下标从零开始，Lean 的第一个下标对应论文的第一项。每项取当前数字与全部先前数字乘积因子的总乘积的倒数，各先前因子为该数字乘以该数字减一所得的差。",
+      "dependencies": "有限乘积取下标严格小于当前下标的位置，HasSum 表示实数无穷和。普通 Lüroth 级数见论文第 1.2 节第 4 页。",
+      "hypotheses": "每位数字至少为二，因此当前数字及先前因子均为正。有限乘积使用实数运算。",
+      "nonvacuity": "任意合规数字流的各项由首项为二分之一、比值为二分之一的几何级数逐项控制，因而绝对收敛。全二数字流的和是一。",
+      "quantifiers": "数字流定义在全部自然数下标上，每一位都有至少为二的约束。HasSum 以整个无穷级数的和指定实数值。",
+      "scope_and_credit": "README.md 第 14 至 15 行与 Target.lean 第 3 至 8 行均逐字匹配。覆盖无穷数字流、每位的基本下限、空积与整条级数。采用论文第 1.2 节的普通 Lüroth 展开。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值二时数字只能全为二，集合恰由一构成。",
+      "clause": "upper-digit-bound",
+      "conclusion": "上界侧的数字恰好可取从二到阈值的整数，包括两个端点。",
+      "definitions": "成员是该数字流的普通 Lüroth 级数值，且每个数字至多等于阈值。",
+      "dependencies": "该集合依赖展开谓词，论文第 1.2 节第 5 至 6 页先定义按字母表限制的集合，再指定上界字母表。",
+      "hypotheses": "普通展开给出每个数字至少为二的条件，当前集合附加每个数字至多等于阈值的条件。",
+      "nonvacuity": "对任一合规阈值，全二数字流的级数值一始终在集合中。",
+      "quantifiers": "集合成员各有一条独立的无穷数字流作见证，上界限制施加于它的每个下标。",
+      "scope_and_credit": "README.md 第 16 行的第一句与 Target.lean 第 10 至 11 行均逐字匹配。覆盖和集第一项及逐位上界，字母表见论文第 6 页。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值二时取到左开右闭的单位区间。任一合规阈值下，首项严格为正且后续项亦为正，零不属于此集合。论文第 8 页明确采用无穷展开。",
+      "clause": "lower-digit-bound",
+      "conclusion": "下界侧数字可取阈值及其后的任意整数。成员来自原始无穷展开值。",
+      "definitions": "成员是该数字流的普通 Lüroth 级数值，且每个数字至少等于阈值。",
+      "dependencies": "该集合依赖展开谓词，论文第 1.2 节第 6 页给出下界字母表，第 8 页说明展开长度并给出阈值二的取值范围。",
+      "hypotheses": "展开谓词要求每个数字至少为二，此侧另外要求每个数字至少等于阈值，外层阈值至少为二。",
+      "nonvacuity": "恒取阈值的数字流满足限制，收敛并给出正实数成员。",
+      "quantifiers": "集合成员各有一条独立的无穷数字流作见证，下界限制施加于它的每个下标。",
+      "scope_and_credit": "README.md 第 16 行的第二句与 Target.lean 第 13 至 14 行均逐字匹配。覆盖和集第二项、逐位下界和原文的无穷展开约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同页文字说明下界集合采用无穷展开，并明确给出阈值二时该集合的区间。",
+      "clause": "source-attribution",
+      "conclusion": "README 与 Lean 的注释指向同一作者署名、版本、节号与猜想号。论文第 1 页核实全名、篇名和 arXiv 版本日期，第 8 页核实猜想定位。",
+      "definitions": "引文所列第 1 节及第 1.2 节提供和集、模一同余与普通 Lüroth 展开定义。",
+      "dependencies": "出版前稿与登记的原始引文、正式作者字段及既有贡献字段一致。论文第 8 页载定理 2.5，第 29 页第 6.4 节给出其证明。",
+      "hypotheses": "引文定位的猜想要求两侧使用同一个至少为二的阈值。",
+      "nonvacuity": "固定 PDF 与第 8 页快照均可核读，版本、页码、编号及源稿摘要已经复核。",
+      "quantifiers": "引文定位到含有全称阈值量词的猜想 2.6，源文自然数采用正整数约定。",
+      "scope_and_credit": "README.md 第 10 行与 Target.lean 第 16 行均逐字匹配。Lean 注释锚定作者姓氏、arXiv 版本、节号及猜想号，README 的作者全名、篇名、日期和页码由固定 PDF 核实。猜想 2.6 与定理 2.5 均归功于 Maiken Gravgaard 和 Ying Wai Lee。2026 年对应所引版本，首次提出年份在所给材料中未核定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47ed376d659551b7cea3d88fe503f6cd003547669a108bf1ce59de2331eacd48",
+  "repository": "lean4human/L4H-20261214-120218-F182-LurothSumsetsWithCommonDigitBoundCoverModuloOne",
+  "reviewer_operation": "site-review-hMD9HV92NqpJ9XhaDfmrrTo8omeOpe34WvULJm_qRIU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐项以 UTF-8 原始字节在当前 README.md 与 Target.lean 中复核，五组 excerpt 和 lean_fragment 各自逐字且唯一出现。范围覆盖完整题句、普通 Lüroth 级数、两侧数字集合及原文定位。冻结 README 的英文题名、题句、假设及引文与登记内容逐字一致，登记的简体中文题面与发布前稿一致，双语题句和假设各有七处和六处数学片段逐式相同。冻结 Target 的 893 个字节与登记和发布前稿中解码后的 Lean 文件文本、业务目录的 Target 及前次回执目标摘要一致。论文第 1 至 2 页与第 4 至 6 页核实和集、同余、展开和字母表，第 8 页核实猜想、无穷展开约定及定理 2.5，第 29 页核实定理 2.5 的证明范围。提高上界会扩大上界集合，故同阈值覆盖蕴含定理 2.5 的覆盖。所核材料按开放问题登记，本次给出静态对应审计。固定 PDF SHA-256 为 108385e88928e8b80d2cad7250b86203e87bfd740decb7b167baf6efd9a922ca，冻结 README SHA-256 为 80b1a29d90621284917639ac634c4844d4e6cf8dd18cc87cc09ecfd4ed913b27，发布前评审回执 SHA-256 为 4117ba79f5a30128385b0fd1aa6c881395be2718dc7d6f36afcb79dee60052d2。https://arxiv.org/pdf/2506.12513v2#page=8",
+  "source_digest": "80b1a29d90621284917639ac634c4844d4e6cf8dd18cc87cc09ecfd4ed913b27",
+  "target_id": "proposition"
+}

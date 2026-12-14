@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 2$, does the sumset $L_{\\le k}+L_{\\ge k}$ cover every residue class modulo one? Equivalently, for every $r\\in\\mathbb{R}$, do there exist $x\\in L_{\\le k}$, $y\\in L_{\\ge k}$ and $m\\in\\mathbb{Z}$ satisfying the following equality?\n$$r=x+y+m.$$",
+      "id": "modulo-one-coverage",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∀ r : ℝ,\n    ∃ x ∈ lurothDigitsAtMost k, ∃ y ∈ lurothDigitsAtLeast k,\n      ∃ m : ℤ, r = x + y + (m : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an infinite sequence of integer digits $d_n\\ge 2$, its ordinary Lüroth value is given by the following series, with the empty product equal to one.\n$$[d_1,d_2,\\ldots]=\\sum_{n=1}^{\\infty}\\frac{1}{d_n\\prod_{j=1}^{n-1}d_j(d_j-1)}.$$",
+      "id": "ordinary-luroth-expansion",
+      "lean_fragment": "/-- The series for the ordinary Lüroth expansion, with the digits indexed from zero. -/\nprivate def isLurothExpansion (digits : ℕ → ℕ) (x : ℝ) : Prop :=\n  (∀ n, 2 ≤ digits n) ∧\n    HasSum (fun n : ℕ =>\n      ((digits n : ℝ) * (Finset.range n).prod (fun j =>\n        (digits j : ℝ) * ((digits j : ℝ) - 1)))⁻¹) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $L_{\\le k}$ consists of the values with every digit at most $k$.",
+      "id": "upper-digit-bound",
+      "lean_fragment": "private def lurothDigitsAtMost (k : ℕ) : Set ℝ :=\n  {x | ∃ digits : ℕ → ℕ, isLurothExpansion digits x ∧ ∀ n, digits n ≤ k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $L_{\\ge k}$ consists of the values with every digit at least $k$.",
+      "id": "lower-digit-bound",
+      "lean_fragment": "private def lurothDigitsAtLeast (k : ℕ) : Set ℝ :=\n  {x | ∃ digits : ℕ → ℕ, isLurothExpansion digits x ∧ ∀ n, k ≤ digits n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Maiken Gravgaard and Ying Wai Lee, “Decomposition of real numbers into sums of Lüroth sets,” arXiv:2506.12513v2, 17 February 2026. Section 2.1, Conjecture 2.6, printed and PDF page 8. See Sections 1 and 1.2, pages 1–2 and 4–6, for the sumset, congruence, and digit conventions.",
+      "id": "source-attribution",
+      "lean_fragment": "/-- Gravgaard and Lee, arXiv:2506.12513v2, §2.1, Conjecture 2.6. -/",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6480169af95cb9917abe5a97129a92c779259229",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the common-bound conjecture using two infinite ordinary Lüroth expansions and an integer translation for each real number.",
+      "credit": "Maiken Gravgaard and Ying Wai Lee posed Conjecture 2.6 in Decomposition of real numbers into sums of Lüroth sets. Their Theorem 2.5 establishes coverage with the upper digit bound raised by two. The cited version was posted on 17 February 2026.",
+      "motivation": "Restricted Lüroth digits determine which real numbers can appear as summands. Gravgaard and Lee proved coverage modulo one when the upper digit bound is two higher than the lower bound. They asked whether a common bound already suffices.",
+      "statement": "For every integer $k\\ge 2$, does the sumset $L_{\\le k}+L_{\\ge k}$ cover every residue class modulo one? Equivalently, for every $r\\in\\mathbb{R}$, do there exist $x\\in L_{\\le k}$, $y\\in L_{\\ge k}$ and $m\\in\\mathbb{Z}$ satisfying the following equality?\n$$r=x+y+m.$$",
+      "title": "Gravgaard–Lee Conjecture 2.6 on modulo-one coverage by Lüroth sumsets with a common digit bound"
+    },
+    "zh": {
+      "contribution": "Lean 目标用两个普通无穷 Lüroth 展开与一个整数平移，表述同一数字阈值下覆盖每个实数的猜想。",
+      "credit": "Maiken Gravgaard 与 Ying Wai Lee 在《Decomposition of real numbers into sums of Lüroth sets》中提出猜想 2.6。两位作者的定理 2.5 证明了将数字上界提高二后的模一覆盖。所引版本于 2026 年 2 月 17 日发布。",
+      "motivation": "对 Lüroth 展开的数字施加限制，会改变可用作加数的实数。Gravgaard 与 Lee 证明了上界比下界高二时的模一覆盖，并追问共用一个阈值是否已经足够。",
+      "statement": "对每个整数 $k\\ge 2$，和集 $L_{\\le k}+L_{\\ge k}$ 是否覆盖所有模一剩余类？等价地，对每个 $r\\in\\mathbb{R}$，是否存在 $x\\in L_{\\le k}$、$y\\in L_{\\ge k}$ 和 $m\\in\\mathbb{Z}$，使得下式成立？\n$$r=x+y+m.$$",
+      "title": "同一数字阈值下的 Lüroth 和集模一覆盖猜想（Gravgaard–Lee 2.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-120218-F182-LurothSumsetsWithCommonDigitBoundCoverModuloOne",
+  "review_scope": {
+    "boundary_cases": "阈值为二时，上界集合只有全二展开的值一，下界集合为左开右闭的单位区间，和集为从一到二的左开右闭区间，覆盖每个模一剩余类。所有合法展开的首项为正且各项均为正，两种集合中的值都严格为正。下界集合遵循论文第 8 页的无穷展开约定。",
+    "correspondence": {
+      "conclusion": "对任意阈值和任意实数，目标同时要求两个集合的成员和一个整数见证，使该实数等于两成员之和再加该整数。",
+      "correspondence": "论文把集合模一同余定义为两边各自加上全体整数后相等。实数集加上全体整数仍为实数集，而和集的任一整数平移仍为实数，因此相等恰好等价于题面及 Lean 的全称存在条件。",
+      "definitions": "普通 Lüroth 展开采用无穷数字流及其级数值。Lean 从零编号，逐项对应题面从一编号的级数。两种集合分别加上逐项上界和下界。",
+      "hypotheses": "阈值取至少为二的整数，对应 Lean 中至少为二的自然数。两个展开独立取值并共用该阈值，各自每个数字至少为二。",
+      "reviewer": "site-review-hMD9HV92NqpJ9XhaDfmrrTo8omeOpe34WvULJm_qRIU",
+      "scope": "覆盖冻结 README 的题名所指猜想、完整题句、级数、两侧数字限制和引文，并核对登记中的中文题面、原作者与既有贡献。定理 2.5 的证明采用提高二的上界，登记将该成果归于两位原作者。评审范围为冻结内容及其静态数学对应。",
+      "source_statement": "冻结 README 的完整题句复述论文第 2.1 节猜想 2.6，并写出整数平移的等价形式。固定原文为 arXiv:2506.12513v2，猜想在印刷页及 PDF 第 8 页。https://arxiv.org/pdf/2506.12513v2#page=8"
+    },
+    "dependencies": "冻结目标直接导入 Mathlib，使用实数、自然数、整数、集合、有限乘积和 HasSum。在数学上，级数项的正性和几何控制使无穷和有意义，论文第 1 至 2 页的和集及同余定义给出整数见证的解释。定理 2.5 提供研究背景。",
+    "domains": "阈值与数字用自然数表示并受至少为二的条件约束。两个展开的值和待表示的数属于实数，平移见证属于整数，并在等式中嵌入实数。",
+    "nonvacuity": "从二起每个阈值都满足外层假设。全二数字流给出上界集合的成员，恒取阈值的数字流给出下界集合的成员。合规级数由首项为二分之一、比值为二分之一的几何级数控制，两个成员见证均有实际的级数值。",
+    "preparer": "site-publication-6480169af95cb9917abe5a97129a92c779259229",
+    "reviewer": "site-review-hMD9HV92NqpJ9XhaDfmrrTo8omeOpe34WvULJm_qRIU",
+    "source_sha256": "80b1a29d90621284917639ac634c4844d4e6cf8dd18cc87cc09ecfd4ed913b27",
+    "target_digest": "d40fa19064792769ac8c5c0fb27d108b9326cec7419abe43b0a4812667d155ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maiken Gravgaard",
+      "Ying Wai Lee"
+    ],
+    "locator": "Section 2.1, Conjecture 2.6, printed and PDF page 8. See Sections 1 and 1.2, pages 1–2 and 4–6, for the sumset, congruence, and digit conventions.",
+    "path": "README.md",
+    "prior_credit": "Maiken Gravgaard and Ying Wai Lee state the common-bound conjecture in Section 2.1. Their Theorem 2.5 proves coverage with the upper digit bound raised by two.\nMaiken Gravgaard 与 Ying Wai Lee 在第 2.1 节提出同一阈值的猜想。两位作者的定理 2.5 证明了将数字上界提高二之后的模一覆盖。",
+    "revision": "6480169af95cb9917abe5a97129a92c779259229",
+    "sha256": "80b1a29d90621284917639ac634c4844d4e6cf8dd18cc87cc09ecfd4ed913b27"
+  },
+  "source_digest": "80b1a29d90621284917639ac634c4844d4e6cf8dd18cc87cc09ecfd4ed913b27",
+  "sources": {
+    "README.md": {
+      "sha256": "80b1a29d90621284917639ac634c4844d4e6cf8dd18cc87cc09ecfd4ed913b27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The series for the ordinary Lüroth expansion, with the digits indexed from zero. -/\nprivate def isLurothExpansion (digits : ℕ → ℕ) (x : ℝ) : Prop :=\n  (∀ n, 2 ≤ digits n) ∧\n    HasSum (fun n : ℕ =>\n      ((digits n : ℝ) * (Finset.range n).prod (fun j =>\n        (digits j : ℝ) * ((digits j : ℝ) - 1)))⁻¹) x\n\nprivate def lurothDigitsAtMost (k : ℕ) : Set ℝ :=\n  {x | ∃ digits : ℕ → ℕ, isLurothExpansion digits x ∧ ∀ n, digits n ≤ k}\n\nprivate def lurothDigitsAtLeast (k : ℕ) : Set ℝ :=\n  {x | ∃ digits : ℕ → ℕ, isLurothExpansion digits x ∧ ∀ n, k ≤ digits n}\n\n/-- Gravgaard and Lee, arXiv:2506.12513v2, §2.1, Conjecture 2.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∀ r : ℝ,\n    ∃ x ∈ lurothDigitsAtMost k, ∃ y ∈ lurothDigitsAtLeast k,\n      ∃ m : ℤ, r = x + y + (m : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "d40fa19064792769ac8c5c0fb27d108b9326cec7419abe43b0a4812667d155ff"
+  },
+  "target_id": "proposition"
+}
