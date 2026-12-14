@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-120218-F182-LurothSumsetsWithCommonDigitBoundCoverModuloOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d40fa19064792769ac8c5c0fb27d108b9326cec7419abe43b0a4812667d155ff",
+      "source": {
+        "revision": "6480169af95cb9917abe5a97129a92c779259229",
+        "path": "README.md",
+        "sha256": "80b1a29d90621284917639ac634c4844d4e6cf8dd18cc87cc09ecfd4ed913b27",
+        "authors": [
+          "Maiken Gravgaard",
+          "Ying Wai Lee"
+        ],
+        "locator": "Section 2.1, Conjecture 2.6, printed and PDF page 8. See Sections 1 and 1.2, pages 1–2 and 4–6, for the sumset, congruence, and digit conventions.",
+        "prior_credit": "Maiken Gravgaard and Ying Wai Lee state the common-bound conjecture in Section 2.1. Their Theorem 2.5 proves coverage with the upper digit bound raised by two.\nMaiken Gravgaard 与 Ying Wai Lee 在第 2.1 节提出同一阈值的猜想。两位作者的定理 2.5 证明了将数字上界提高二之后的模一覆盖。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$, does the sumset $L_{\\le k}+L_{\\ge k}$ cover every residue class modulo one? Equivalently, for every $r\\in\\mathbb{R}$, do there exist $x\\in L_{\\le k}$, $y\\in L_{\\ge k}$ and $m\\in\\mathbb{Z}$ satisfying the following equality?\n$$r=x+y+m.$$",
+          "title": "Gravgaard–Lee Conjecture 2.6 on modulo-one coverage by Lüroth sumsets with a common digit bound",
+          "value": "The target tests whether complementary digit bounds at the same threshold suffice to represent every residue class using two ordinary Lüroth expansions."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，和集 $L_{\\le k}+L_{\\ge k}$ 是否覆盖所有模一剩余类？等价地，对每个 $r\\in\\mathbb{R}$，是否存在 $x\\in L_{\\le k}$、$y\\in L_{\\ge k}$ 和 $m\\in\\mathbb{Z}$，使得下式成立？\n$$r=x+y+m.$$",
+          "title": "同一数字阈值下的 Lüroth 和集模一覆盖猜想（Gravgaard–Lee 2.6）",
+          "value": "本目标判定两个普通 Lüroth 展开的数字分别受同一阈值从上、下两侧限制时，其和能否表示每个模一剩余类。"
+        }
+      }
+    }
+  }
 }
